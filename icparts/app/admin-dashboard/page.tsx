@@ -20,6 +20,8 @@ import clsx from "clsx";
 
 function AdminDashboard() {
   type SizeType = "S" | "L" | "XL" | "XXL" | "3XL" | "4XL";
+  type ColorType = "Red" | "Blue" | "Green" | "Yellow" | "Black" | "White";
+
 
   function renderDetailProductSection():
     | import("react").ReactNode
@@ -29,6 +31,8 @@ function AdminDashboard() {
       }) => import("react").ReactElement) {
     throw new Error("Function not implemented.");
   }
+  const [selected, setSelected] = useState(false);
+
 
   const [checkedItems, setCheckedItems] = useState<Record<SizeType, boolean>>({
     S: false,
@@ -38,6 +42,44 @@ function AdminDashboard() {
     "3XL": false,
     "4XL": false,
   });
+
+  const [selectedColors, setSelectedColors] = useState<Record<ColorType, boolean>>({
+    Red: false,
+    Blue: false,
+    Green: false,
+    Yellow: false,
+    Black: false,
+    White: false,
+  });
+
+  const colorStyles: Record<ColorType, string> = {
+    Red: "bg-red-500",
+    Blue: "bg-blue-500",
+    Green: "bg-green-500",
+    Yellow: "bg-yellow-500",
+    Black: "bg-black",
+    White: "bg-white border border-gray-400",
+  };
+
+  const handleCheckboxColorChange = (color: ColorType) => {
+    setSelectedColors((prev) => ({
+      ...prev,
+      [color]: !prev[color],
+    }));
+  };
+
+  const handleSelectAllColor = () => {
+    const allChecked = Object.values(selectedColors).every(Boolean);
+    const newCheckedState: Record<ColorType, boolean> = Object.keys(selectedColors).reduce(
+      (acc, key) => {
+        acc[key as ColorType] = !allChecked;
+        return acc;
+      },
+      {} as Record<ColorType, boolean>
+    );
+    setSelectedColors(newCheckedState);
+  };
+
 
   const handleCheckboxChange = (size: SizeType) => {
     setCheckedItems((prev) => ({
@@ -218,12 +260,14 @@ function AdminDashboard() {
          
 
             <div className=" grid grid-cols-6 gap-3">
-              <div className="sm:col-span-3 mt-10 grid grid-cols-6 gap-4 bg-slate-600">
+              <div className="sm:col-span-3 border-gray-300 rounded-xl p-4 mt-10 grid grid-cols-6 gap-4 bg-pink-300">
                 <div className="sm:col-span-6">
                   <h2 className="text-2xl/7 font-bold text-gray-900 sm:truncate sm:text-3xl sm:tracking-tight">
                     Product Information
                   </h2>
                 </div>
+                <div className="sm:col-span-6 border-t border-gray-300 my-4"></div>
+
                 <div className="sm:col-span-6">
                   <label
                     htmlFor="first-name"
@@ -241,7 +285,49 @@ function AdminDashboard() {
                     />
                   </div>
                 </div>
+                <div className="sm:col-span-6">
+                  <label
+                    htmlFor="first-name"
+                    className="block text-sm font-semibold leading-6 text-gray-900"
+                  >
+                    Brand Name
+                  </label>
+                  <div className="mt-2">
+                    <input
+                      id="first-name"
+                      name="first-name"
+                      type="text"
+                      autoComplete="given-name"
+                      className="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+                    />
+                  </div>
+                </div>
+                
 
+                <div className="sm:col-span-3">
+                  <label
+                    htmlFor="country"
+                    className="block text-sm/6 font-medium text-gray-900"
+                  >
+                    Gender
+                  </label>
+                  <div className="mt-2 grid grid-cols-1">
+                    <select
+                      id="country"
+                      name="country"
+                      autoComplete="country-name"
+                      className="col-start-1 row-start-1 w-full appearance-none rounded-md bg-white py-1.5 pr-8 pl-3 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
+                    >
+                      <option>Women</option>
+                      <option>Men</option>
+                      <option>Kids</option>
+                    </select>
+                    <ChevronDownIcon
+                      aria-hidden="true"
+                      className="pointer-events-none col-start-1 row-start-1 mr-2 size-5 self-center justify-self-end text-gray-500 sm:size-4"
+                    />
+                  </div>
+                </div>
                 <div className="sm:col-span-3">
                   <label
                     htmlFor="country"
@@ -309,12 +395,14 @@ function AdminDashboard() {
                   </div>
                 </div>
               </div>
-              <div className="sm:col-span-3 mt-10 grid grid-cols-6 gap-4 bg-pink-300">
+              <div className="sm:col-span-3 p-4 border-gray-300 rounded-xl mt-10 grid grid-cols-6 gap-4 bg-pink-300">
               <div className="sm:col-span-6">
                   <h2 className="text-2xl/7 font-bold text-gray-900 sm:truncate sm:text-3xl sm:tracking-tight">
                     Product Information
                   </h2>
                 </div>
+                <div className="col-span-6 border-t border-gray-300 my-4"></div>
+
                 <div className="col-span-6">
                   <label
                     htmlFor="cover-photo"
@@ -490,10 +578,13 @@ function AdminDashboard() {
                   </div>
                 </div>
               </div>
-              <div className="sm:col-span-3 mt-10 grid grid-cols-6 gap-4 bg-red-300 border rounded-md shadow-orange-50 p-5">
+              <div className="sm:col-span-6 mt-10 grid grid-cols-6 gap-4 bg-red-300 border rounded-md shadow-orange-50 p-5">
+
                 <h2 className="col-span-6 text-2xl/7 font-bold text-gray-900 sm:truncate sm:text-3xl ">
-                  Product price
+                  Product Size
                 </h2>
+                <div className="sm:col-span-6 border-t border-gray-300 my-4"></div>
+
                 <div className="col-span-6 flex justify-between gap-2">
                   {/* Select All Checkbox */}
                   <div className="flex items-center gap-2">
@@ -544,58 +635,198 @@ function AdminDashboard() {
                   ))}
                 </div>
               </div>
-              <div className="sm:col-span-3 mt-10 grid grid-cols-6 gap-4 bg-red-300 border rounded-md shadow-orange-50 p-5">
+              <div className="sm:col-span-6 mt-10 grid grid-cols-6 gap-4 bg-red-300 border rounded-md shadow-orange-50 p-5">
                 <h2 className="col-span-6 text-2xl/7 font-bold text-gray-900 sm:truncate sm:text-3xl ">
                 Pricing Details
                 </h2>
+                <div className="col-span-6 border-t border-gray-300 my-4"></div>
                 <div className="col-span-6 flex justify-between gap-2">
-                  {/* Select All Checkbox */}
-                  <div className="flex items-center gap-2">
-                    <Checkbox
-                      checked={Object.values(checkedItems).every(Boolean)}
-                      onChange={handleSelectAll}
-                      className="group block size-4 rounded border bg-white data-[checked]:bg-blue-500"
-                    >
-                      <svg
-                        className="stroke-white opacity-0 group-data-[checked]:opacity-100"
-                        viewBox="0 0 14 14"
-                        fill="none"
-                      >
-                        <path
-                          d="M3 8L6 11L11 3.5"
-                          strokeWidth={2}
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </Checkbox>
-                    <label>Select All</label>
-                  </div>
+                <div>
+      <label htmlFor="price" className="block text-sm font-medium text-gray-700">
+        Price
+      </label>
+      <div className="relative  mt-1 rounded-md shadow-sm">
+        <div className="pointer-events-none absolute  inset-y-0 left-0 flex items-center pl-3">
+          <span className="text-gray-500 sm:text-sm">₹</span>
+        </div>
+        <input
+          type="text"
+          name="price"
+          id="price"
+          className="block w-full rounded-md py-1.5 border-gray-300 pl-7 pr-12 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+          placeholder="0.00"
+          aria-describedby="price-currency"
+        />
+        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
+          <span className="text-gray-500 sm:text-sm" id="price-currency">
+            INR
+          </span>
+        </div>
+      </div>
+    </div>
+                <div>
+      <label htmlFor="price" className="block text-sm font-medium text-gray-700">
+        Discount
+      </label>
+      <div className="relative  mt-1 rounded-md shadow-sm">
+        <div className="pointer-events-none absolute  inset-y-0 left-0 flex items-center pl-3">
+          <span className="text-gray-500 sm:text-sm">₹</span>
+        </div>
+        <input
+          type="text"
+          name="price"
+          id="price"
+          className="block w-full rounded-md py-1.5 border-gray-300 pl-7 pr-12 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+          placeholder="0.00"
+          aria-describedby="price-currency"
+        />
+        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
+          <span className="text-gray-500 sm:text-sm" id="price-currency">
+            INR
+          </span>
+        </div>
+      </div>
+    </div>
+                <div>
+      <label htmlFor="price" className="block text-sm font-medium text-gray-700">
+      Tax
+      </label>
+      <div className="relative  mt-1 rounded-md shadow-sm">
+        <div className="pointer-events-none absolute  inset-y-0 left-0 flex items-center pl-3">
+          <span className="text-gray-500 sm:text-sm">₹</span>
+        </div>
+        <input
+          type="text"
+          name="price"
+          id="price"
+          className="block w-full rounded-md py-1.5 border-gray-300 pl-7 pr-12 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+          placeholder="0.00"
+          aria-describedby="price-currency"
+        />
+        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
+          <span className="text-gray-500 sm:text-sm" id="price-currency">
+            INR
+          </span>
+        </div>
+      </div>
+    </div>
+                </div>
+              </div>
+              <div className="sm:col-span-6 mt-10 grid grid-cols-6 gap-4 bg-red-300 border rounded-md shadow-orange-50 p-5">
+                <h2 className="col-span-6 text-2xl/7 font-bold text-gray-900 sm:truncate sm:text-3xl ">
+                Product demensions
+                </h2>
+                <div className="col-span-6 border-t border-gray-300 my-4"></div>
+                <div className="col-span-6 flex justify-between gap-2">
+                <div>
+      <label htmlFor="price" className="block text-sm font-medium text-gray-700">
+        Width in CM
+      </label>
+      <div className="relative  mt-1 rounded-md shadow-sm">
+        <div className="pointer-events-none absolute  inset-y-0 left-0 flex items-center pl-3">
+         
+        </div>
+        <input
+          type="text"
+          name="price"
+          id="price"
+          className="block w-full rounded-md py-1.5 border-gray-300 pl-7 pr-12 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+          placeholder="0.00"
+          aria-describedby="price-currency"
+        />
+        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
+          <span className="text-gray-500 sm:text-sm" id="price-currency">
+          Width
+          </span>
+        </div>
+      </div>
+    </div>
+                <div>
+      <label htmlFor="price" className="block text-sm font-medium text-gray-700">
+        Price
+      </label>
+      <div className="relative  mt-1 rounded-md shadow-sm">
+        <div className="pointer-events-none absolute  inset-y-0 left-0 flex items-center pl-3">
+          <span className="text-gray-500 sm:text-sm">₹</span>
+        </div>
+        <input
+          type="text"
+          name="price"
+          id="price"
+          className="block w-full rounded-md py-1.5 border-gray-300 pl-7 pr-12 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+          placeholder="0.00"
+          aria-describedby="price-currency"
+        />
+        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
+          <span className="text-gray-500 sm:text-sm" id="price-currency">
+            Length
+          </span>
+        </div>
+      </div>
+    </div>
+                <div>
+      <label htmlFor="price" className="block text-sm font-medium text-gray-700">
+        Heigth
+      </label>
+      <div className="relative  mt-1 rounded-md shadow-sm">
+        <div className="pointer-events-none absolute  inset-y-0 left-0 flex items-center pl-3">
+          <span className="text-gray-500 sm:text-sm">₹</span>
+        </div>
+        <input
+          type="text"
+          name="price"
+          id="price"
+          className="block w-full rounded-md py-1.5 border-gray-300 pl-7 pr-12 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+          placeholder="0.00"
+          aria-describedby="price-currency"
+        />
+        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
+          <span className="text-gray-500 sm:text-sm" id="price-currency">
+            INR
+          </span>
+        </div>
+      </div>
+    </div>
+                </div>
+              </div>
+              <div className="sm:col-span-6 mt-10 grid grid-cols-6 gap-4 bg-red-300 border rounded-md shadow-orange-50 p-5">
+                <h2 className="col-span-6 text-2xl/7 font-bold text-gray-900 sm:truncate sm:text-3xl ">
+                Product Color
+                </h2>
+                <div className="col-span-6 border-t border-gray-300 my-4"></div>
+                <div className="col-span-6 flex justify-between gap-2">
+                <div>
+      
+                <div className="col-span-6 flex flex-col gap-4">
+      {/* Select All Checkbox */}
+      <div className="flex items-center gap-2">
+        <Checkbox
+          checked={Object.values(selectedColors).every(Boolean)}
+          onChange={handleSelectAllColor}
+          className="group block size-6 rounded border bg-gray-300 data-[checked]:bg-gray-700"
+        />
+        <label className="text-gray-700 font-medium">Select All Colors</label>
+      </div>
 
-                  {/* Individual Checkboxes */}
-                  {Object.keys(checkedItems).map((size) => (
-                    <div key={size} className="flex items-center gap-2">
-                      <Checkbox
-                        checked={checkedItems[size as SizeType]}
-                        onChange={() => handleCheckboxChange(size as SizeType)}
-                        className="group block size-4 rounded border bg-white data-[checked]:bg-blue-500"
-                      >
-                        <svg
-                          className="stroke-white opacity-0 group-data-[checked]:opacity-100"
-                          viewBox="0 0 14 14"
-                          fill="none"
-                        >
-                          <path
-                            d="M3 8L6 11L11 3.5"
-                            strokeWidth={2}
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
-                      </Checkbox>
-                      <label>{size}</label>
-                    </div>
-                  ))}
+      {/* Individual Color Checkboxes */}
+      <div className="flex gap-3 flex-wrap">
+        {Object.keys(selectedColors).map((color) => (
+          <Checkbox
+            key={color}
+            checked={selectedColors[color as ColorType]}
+            onChange={() => handleCheckboxColorChange(color as ColorType)}
+            className={`w-10 h-10 rounded cursor-pointer transition-all ${
+              colorStyles[color as ColorType]
+            } ${
+              selectedColors[color as ColorType] ? "ring-4 ring-offset-2 ring-blue-500" : "ring-2 ring-gray-300"
+            }`}
+          />
+        ))}
+      </div>
+    </div>
+    </div>
+    \
+  \
                 </div>
               </div>
               <div className="sm:col-span-3">
