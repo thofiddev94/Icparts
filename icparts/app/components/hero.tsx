@@ -1,26 +1,30 @@
-"use client"
-import { Navigation, Pagination, Scrollbar, A11y, Autoplay } from 'swiper/modules';
+"use client";
 
-import { Swiper, SwiperSlide } from 'swiper/react';
+import { useEffect, useState } from "react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation, Pagination, Autoplay } from "swiper/modules";
+
 import Image from "next/image";
-import  impath1  from '@/app/assets copy/slider1.jpg';
-import  impath2  from '@/app/assets copy/slider2.jpg';
-import  impath3  from '@/app/assets copy/slider3.jpg';
+import impath1 from "@/app/assets copy/slider1.jpg";
+import impath2 from "@/app/assets copy/slider2.jpg";
+import impath3 from "@/app/assets copy/slider3.jpg";
 
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
 
-
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
-import 'swiper/css/scrollbar';
-import { StaticImport } from 'next/dist/shared/lib/get-img-props';
-import { Key } from 'react';
 export default function Hero() {
-  const slides = [impath1,impath2,impath3
+  const slides = [impath1, impath2, impath3];
+  const [isClient, setIsClient] = useState(false);
 
-  ];
-    return (
-      <div className="w-full">
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  if (!isClient) return null;
+
+  return (
+    <div className="w-full rounded-xl overflow-hidden">
       <Swiper
         modules={[Navigation, Pagination, Autoplay]}
         spaceBetween={30}
@@ -28,7 +32,7 @@ export default function Hero() {
         navigation
         pagination={{ clickable: true }}
         autoplay={{ delay: 4000, disableOnInteraction: false }}
-        loop={true}
+        loop
         className="w-full h-[500px]"
       >
         {slides.map((src, index) => (
@@ -40,11 +44,12 @@ export default function Hero() {
                 fill
                 style={{ objectFit: "cover" }}
                 priority
+                loading="eager"
               />
             </div>
           </SwiperSlide>
         ))}
       </Swiper>
     </div>
-    );
+  );
 }

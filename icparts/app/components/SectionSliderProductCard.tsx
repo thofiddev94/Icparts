@@ -3,7 +3,7 @@
 import React, { FC, useEffect, useId, useRef, useState } from "react";
 import Heading from "@/app/components/Heading/Heading";
 // @ts-ignore
-import Glide from "@glidejs/glide/dist/glide.esm";
+import Glide, { GlideOptions } from "@glidejs/glide/dist/glide.esm";
 import ProductCard from "@/app/components/ProductCard";
 import { Product, PRODUCTS } from "@/app/data/data";
 
@@ -32,7 +32,7 @@ const SectionSliderProductCard: FC<SectionSliderProductCardProps> = ({
   const [isShow, setIsShow] = useState(false);
 
   useEffect(() => {
-    const OPTIONS: Partial<Glide.Options> = {
+    const OPTIONS: Partial<GlideOptions> = {
       // direction: document.querySelector("html")?.getAttribute("dir") || "ltr",
       perView: 4,
       gap: 32,
@@ -67,7 +67,7 @@ const SectionSliderProductCard: FC<SectionSliderProductCardProps> = ({
           {heading || `New Arrivals`}
         </Heading>
         
-        <div className="glide__track" data-glide-el="track">
+        <div className="glide__track overflow-hidden" data-glide-el="track">
           <ul  className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-x-8 gap-y-10 mt-8 lg:mt-10" data-glide-el="track">
 
             {data.map((item, index) => (

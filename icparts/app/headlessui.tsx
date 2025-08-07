@@ -2,6 +2,8 @@
 
 export {
   Transition,
+  MenuItem,
+
   Dialog,
   Disclosure,
   Switch,

@@ -1,236 +1,331 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
-import { useRouter } from 'next/navigation';
-import { subscribe } from 'diagnostics_channel';
-import { ChevronDown, ChevronDownIcon } from 'lucide-react';
-import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/react'
+import { Fragment, useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import {
+  Button,
+  Dialog,
+  Disclosure,
+  Transition,
+  TransitionChild,
+} from "@headlessui/react";
+import {
+  Bars3BottomLeftIcon,
+  XMarkIcon,
+  ChevronDownIcon,
+  HomeIcon,
+  UsersIcon,
+  ChartBarIcon,
+  InboxIcon,
+} from "@heroicons/react/24/outline";
 
+type SublistItem = {
+  sublistid: number;
+  sublist: string;
+};
 
+type MenuItemType = {
+  id: number;
+  list: string;
+  sublistMenu?: SublistItem[];
+};
 
-export default function Sidemenu() {
-  const [openDropdowns, setOpenDropdowns] = useState<number | null>(null);
-    const [isSidebarOpen, setSidebarOpen] = useState(true);
-    const router = useRouter();
-    const toggleDropdown = (id: number) => {
-      setOpenDropdowns((prev) => (prev === id ? null : id));
-    };
+interface SidemenuProps {
+  sideMenu: MenuItemType[];
+  isSidebarOpen: boolean;
+  toggleSidebar: () => void;
+  isMinimized: boolean;
+  setIsMinimized: (value: boolean) => void;
+}
+
+const navigation = [
+  {
+    name: "Dashboard",
+    href: "/admin-dashboard",
+    icon: HomeIcon,
+    current: true,
+  },
+  {
+    name: "Product",
+    href: "/admin-dashboard/Product",
+    icon: UsersIcon,
+    current: true,
+  },
+  {
+    name: "Order",
+    icon: ChartBarIcon,
+    current: true,
+    children: [
+      { name: "List", href: "/admin-dashboard/Orders/List" },
+      { name: "Details", href: "/admin-dashboard/Orders/Details" },
+      { name: "Cart", href: "/admin-dashboard/Orders/Cart" },
+      { name: "Check Out", href: "/admin-dashboard/Orders/CheckOut" },
+    ],
+  },
+  {
+    name: "Purchase",
+    icon: ChartBarIcon,
+    current: true,
+    children: [
+      { name: "List", href: "/admin-dashboard/Purchases/PurchaseList" },
+      { name: "Orders", href: "/admin-dashboard/Purchases/PurchaseOrders" },
+      { name: "Returns", href: "/admin-dashboard/Purchases/Returns" },
+    ],
+  },
+  {
+    name: "Inventory",
+    icon: ChartBarIcon,
+    current: true,
+    children: [
+      { name: "Warehouse", href: "/admin-dashboard/Inventory/Warehouse" },
+      { name: "Received Orders", href: "/admin-dashboard/Inventory/ReceivedOrders" },
+    ],
+  },
+  {
+    name: "Category",
+    icon: ChartBarIcon,
+    current: true,
+    children: [
+      { name: "List", href: "/admin-dashboard/Category/CategoryList" },
+      { name: "Edit", href: "/admin-dashboard/Category/CategoryEdit" },
+      { name: "Create", href: "/admin-dashboard/Category/CategoryCreate" },
+    ],
+  },
+  {
+    name: "Invoice",
+    icon: InboxIcon,
+    current: false,
+    children: [
+      { name: "Invoice List", href: "/admin-dashboard/Invoice/InvoiceList" },
+      { name: "Invoice Edit", href: "/admin-dashboard/Invoice/InvoiceEdit" },
+      { name: "Invoice Create", href: "/admin-dashboard/Invoice/InvoiceCreate" },
+    ],
+  },
+  {
+    name: "Reports",
+    icon: ChartBarIcon,
+    current: true,
+    children: [
+      { name: "Student Reports", href: "/admin-dashboard" },
+      { name: "Finance Reports", href: "/admin-dashboard" },
+      { name: "Attendance Reports", href: "/admin-dashboard" },
+    ],
+  },
+];
+
+export default function Sidemenu({
+  sideMenu,
+  isSidebarOpen,
+  toggleSidebar,
+  isMinimized,
+  setIsMinimized,
+}: SidemenuProps) {
+  const [openDropdowns, setOpenDropdowns] = useState<string | null>(null);
+  const [sidebarOpen, setSidebarOpen] = useState(false); // For mobile sidebar
+  const router = useRouter();
   
-   
-    const toggleSidebar = () => setSidebarOpen(!isSidebarOpen);
-    const sideMenu = [
-      {
-        id:1,
-        list:"New Arrivals"
-      },
-      {
-        id:2,
-        list:"Electronic's Components",
-        sublistMenu:[
-          {
-            sublistid:1,
-            sublist:"Integrated Cricuits"
-          },
-          {
-            sublistid:2,
-            sublist:"Resistor"
-          },
-          {
-            sublistid:3,
-            sublist:"Capacitors"
-          },
-         
-        ]
-      },
-      {
-        id:3,
-        list:"DIY & Makers Kit"
-      },
-      {
-        id:4,
-        list:"Drone Parts"
-      },
-      {
-        id:5,
-        list:"CNC Machines"
-      },
-      {
-        id:6,
-        list:"3D Printer & Parts",
-        
-        
-      },
-      {
-        id:7,
-        list:"Batteries,Drivers,Actuators"
-      },
-    ]
-//     return (
-//         // <div className={`absolute top-28 inset-y-0 start-0 w-64 bg-white border-e border-gray-200 overflow-y-auto transition-all duration-300 transform ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0`}>
-//         <div className={`w-full bg-white border-e border-gray-200 overflow-y-auto transition-all duration-300 transform ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0`}>
-//         {/* Sidebar Header */}
-//         <div className="flex items-center justify-center px-6 h-18 border-b border-dashed border-gray-200">
-//           <Link href="/admin-dashboard">
-//             <Image src="/assets/images/logo-dark.png" alt="logo" width={40} height={40} className="dark:hidden" />
-//             <Image src="/assets/images/logo-light.png" alt="logo" width={40} height={40} className="hidden dark:flex" />
-//           </Link>
-//         </div>
-  
-//         {/* Sidebar Menu */}
-       
-//         <ul className=" flex flex-col h-fit  text-gray-700 px-4">
-//         {sideMenu.map((sideList)=> {
-//   if (!sideList.sublistMenu || sideList.sublistMenu.length === 0) {
-//     return (
+  const toggleDropdown = (name: string) => {
+    setOpenDropdowns((prev) => (prev === name ? null : name));
+  };
 
-     
-        
-//           <li key={sideList.id}>
-//             <Link href="/admin-dashboard" className="flex items-center py-3 text-sm text-gray-700 hover:bg-gray-100 rounded-md font-bold">
-//               {sideList.list}
-//             </Link>
-//           </li>
-//     );
-//   }
-//          return (
-//             <li>
-//             <button onClick={toggleDropdown } className="flex items-center w-full py-3 text-sm font-bold text-gray-700 hover:bg-gray-100 rounded-md">
-//               {sideList.list}
-//               <span className="ml-auto">▼</span>
-//             </button>
-//             {isDropdownOpen && (
-//               <ul className="">
-//                 {sideList.sublistMenu.map((newlist)=>(
-//                 <li key={newlist.sublistid}><Link href="/admin-order-list" className="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100">{newlist.sublist}</Link></li>))}
-//               </ul>
-//             )}
-//           </li>
-//          );
-         
-//         }
-//               )}
-//           <li>
-//             <button className="flex items-center w-full py-3  text-sm font-bold text-gray-700 hover:bg-gray-100 rounded-md" onClick={() => router.push('/auth-login')}>
-//               Logout
-//             </button>
-//           </li>
+  return (
+    <>
+      {/* Mobile Top Navbar */}
+      <div className="sticky top-0 z-50 bg-white shadow md:hidden">
+        <div className="flex items-center justify-between px-4 py-3">
+          <img
+            className="h-8 w-auto"
+            src="https://tailwindui.com/img/logos/mark.svg?color=indigo&shade=500"
+            alt="Logo"
+          />
+          <button
+            onClick={() => setSidebarOpen(true)}
+            className="inline-flex items-center justify-center rounded-md bg-indigo-600 p-2 text-white hover:bg-indigo-700 focus:outline-none"
+          >
+            <Bars3BottomLeftIcon className="h-6 w-6" />
+          </button>
+        </div>
+      </div>
 
-       
-//         </ul>
-// <div>
-// <div className="h-screen w-full pt-32">
-//       <div className="mx-auto w-full max-w-lg divide-y divide-white/5 rounded-xl bg-white/5">
-//         <Disclosure as="div" className="p-6" defaultOpen={true}>
-//           <DisclosureButton className="group flex w-full items-center justify-between">
-//             <span className="text-sm/6 font-medium group-data-[hover]:bg-black/80">
-//               What is
-//             </span>
-//             <ChevronDownIcon className="size-5 fill-white/60 group-data-[hover]:fill-white/50 group-data-[open]:rotate-180" />
-//           </DisclosureButton>
-//           <DisclosurePanel className="mt-2 text-sm/5 bg-black/50">
-//             If you're unhappy
-//           </DisclosurePanel>
-//         </Disclosure>
-//         <Disclosure as="div" className="p-6">
-//           <DisclosureButton className="group flex w-full items-center justify-between">
-//             <span className="text-sm/6 font-medium bg-black group-data-[hover]:bg-black/80">
-//               Do you offer technical support?
-//             </span>
-//             <ChevronDownIcon className="size-5 fill-white/60 group-data-[hover]:fill-white/50 group-data-[open]:rotate-180" />
-//           </DisclosureButton>
-//           <DisclosurePanel className="mt-2 text-sm/5 bg-black/50">No.</DisclosurePanel>
-//         </Disclosure>
-//       </div>
-//     </div>
-// </div>
+      {/* Mobile Sidebar */}
+      <Transition show={sidebarOpen} as={Fragment}>
+        <Dialog as="div" className="relative z-40 md:hidden" onClose={setSidebarOpen}>
+          <TransitionChild
+            as={Fragment}
+            enter="transition-opacity ease-linear duration-300"
+            enterFrom="opacity-0"
+            enterTo="opacity-100"
+            leave="transition-opacity ease-linear duration-300"
+            leaveFrom="opacity-100"
+            leaveTo="opacity-0"
+          >
+            <div className="fixed inset-0 bg-gray-600 bg-opacity-75" />
+          </TransitionChild>
 
-//       </div>
+          <div className="fixed inset-0 z-40 flex">
+            <TransitionChild
+              as={Fragment}
+              enter="transition ease-in-out duration-300 transform"
+              enterFrom="-translate-x-full"
+              enterTo="translate-x-0"
+              leave="transition ease-in-out duration-300 transform"
+              leaveFrom="translate-x-0"
+              leaveTo="-translate-x-full"
+            >
+              <Dialog.Panel className="relative flex w-full max-w-xs flex-col bg-white pt-5 pb-4 shadow-xl">
+                <div className="absolute top-0 right-0 -mr-12 pt-2">
+                  <button
+                    className="ml-1 flex h-10 w-10 items-center justify-center rounded-full focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white"
+                    onClick={() => setSidebarOpen(false)}
+                  >
+                    <XMarkIcon className="h-6 w-6 text-gray-600" />
+                    <span className="sr-only">Close sidebar</span>
+                  </button>
+                </div>
+                <div className="flex items-center px-4 mb-4">
+                  <img
+                    className="h-8 w-auto"
+                    src="https://tailwindui.com/img/logos/mark.svg?color=indigo&shade=300"
+                    alt="Your Company"
+                  />
+                </div>
+                <nav className="flex-1 px-2 space-y-1">
+                  {navigation.map((item) => (
+                    <div key={item.name}>
+                      {item.children ? (
+                        <>
+                          <button
+                            onClick={() => toggleDropdown(item.name)}
+                            className="flex w-full items-center justify-between px-3 py-2 text-sm font-medium text-gray-700 hover:bg-indigo-100 hover:text-indigo-800 transition rounded-lg"
+                          >
+                            <div className="flex items-center">
+                              <item.icon className="mr-3 h-5 w-5 text-indigo-400" />
+                              {item.name}
+                            </div>
+                            <ChevronDownIcon
+                              className={`h-4 w-4 text-gray-500 transition-transform ${
+                                openDropdowns === item.name ? "rotate-180" : ""
+                              }`}
+                            />
+                          </button>
+                          {openDropdowns === item.name && (
+                            <div className="ml-8 space-y-1 mt-1">
+                              {item.children.map((child) => (
+                                <a
+                                  key={child.name}
+                                  href={child.href}
+                                  className="block px-3 py-1.5 text-sm text-gray-600 hover:bg-indigo-50 hover:text-indigo-700 transition rounded-lg"
+                                >
+                                  {child.name}
+                                </a>
+                              ))}
+                            </div>
+                          )}
+                        </>
+                      ) : (
+                        <a
+                          href={item.href}
+                          className="flex items-center px-3 py-2 text-sm font-medium text-gray-700 hover:bg-indigo-100 hover:text-indigo-800 transition rounded-lg"
+                        >
+                          <item.icon className="mr-3 h-5 w-5 text-indigo-400" />
+                          {item.name}
+                        </a>
+                      )}
+                    </div>
+                  ))}
+                </nav>
+              </Dialog.Panel>
+            </TransitionChild>
+            <div className="w-14 flex-shrink-0" aria-hidden="true" />
+          </div>
+        </Dialog>
+      </Transition>
+
+      {/* Static Sidebar for Desktop */}
     
-//     );
-  
-return (
-  <div
-    className={`w-full bg-white border-e border-gray-200 overflow-y-auto transition-all duration-300 transform ${
-      isSidebarOpen ? "translate-x-0" : "-translate-x-full"
-    } lg:translate-x-0`}
-  >
-    {/* Sidebar Header */}
-    <div className="flex items-center justify-center px-6 h-18 border-b border-dashed border-gray-200">
-      <Link href="/admin-dashboard">
-        <Image
-          src="/assets/images/logo-dark.png"
-          alt="logo"
-          width={40}
-          height={40}
-          className="dark:hidden"
-        />
-        <Image
-          src="/assets/images/logo-light.png"
-          alt="logo"
-          width={40}
-          height={40}
-          className="hidden dark:flex"
-        />
-      </Link>
+<div className={`hidden md:fixed md:inset-y-0 md:flex ${isMinimized ? "md:w-20" : "md:w-64"} md:flex-col transition-all duration-300`}>
+  <div className="flex flex-grow flex-col bg-gray-50 border-r border-gray-200 shadow-sm rounded-r-2xl">
+    
+    {/* Logo */}
+    <div className="flex items-center justify-center bg-indigo-100 p-6 shadow-inner rounded-2xl m-4">
+      <img
+        className="h-8 w-auto"
+        src="https://tailwindui.com/img/logos/mark.svg?color=indigo&shade=300"
+        alt="Company Logo"
+      />
+
+
+    </div>
+  <div className="p-4 border-t border-gray-200">
+ 
+      <button
+        onClick={() => setIsMinimized(!isMinimized)}
+        className="w-full flex  items-center justify-around py-2 px-3 text-sm text-gray-600 bg-gray-100 hover:bg-gray-200 rounded-lg transition"
+      >   
+        {isMinimized ? (
+          <span>➕</span> // You can use an icon instead of text if needed
+        ) : (
+          <span className="flex w-full justify-between"><div>Menu</div> <div>➖</div>  </span>
+        )}
+      </button>
     </div>
 
-    {/* Sidebar Menu */}
-    <ul className="flex flex-col h-fit text-gray-700 px-4">
-      {sideMenu.map((sideList) => (
-        <li key={sideList.id} className="mb-2">
-          {/* If no submenu, show normal link */}
-          {!sideList.sublistMenu ? (
-            <Link
-              href="/admin-dashboard"
-              className="flex items-center py-3 text-sm text-gray-700 hover:bg-gray-100 rounded-md font-bold"
-            >
-              {sideList.list}
-            </Link>
-          ) : (
-            <>
-              {/* Dropdown Button */}
-              <button
-                onClick={() => toggleDropdown(sideList.id)}
-                className="flex items-center w-full py-3 text-sm font-bold text-gray-700 hover:bg-gray-100 rounded-md"
-              >
-                {sideList.list}
-                <span className="ml-auto">
-                  {openDropdowns === sideList.id ? "▲" : "▼"}
-                </span>
-              </button>
-
-              {/* Submenu */}
-              {openDropdowns === sideList.id && (
-                <ul className="ml-4 border-l border-gray-300 pl-4">
-                  {sideList.sublistMenu.map((newlist) => (
-                    <li key={newlist.sublistid}>
-                      <Link
-                        href="/admin-order-list"
-                        className="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100"
+    {/* Navigation */}
+    <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
+      {navigation.map((item) =>
+        item.children ? (
+          <Disclosure key={item.name} as="div" className="space-y-1">
+            {({ open }) => (
+              <>
+                <Disclosure.Button className="flex w-full items-center justify-between px-3 py-2 text-sm font-medium text-gray-700 hover:bg-indigo-100 hover:text-indigo-800 transition rounded-lg">
+                  <div className="flex items-center">
+                    <item.icon className="h-5 w-5 text-indigo-400" />
+                    {!isMinimized && <span className="ml-3">{item.name}</span>}
+                  </div>
+                  {!isMinimized && (
+                    <ChevronDownIcon
+                      className={`h-4 w-4 text-gray-500 transition-transform ${
+                        open ? "rotate-180" : ""
+                      }`}
+                    />
+                  )}
+                </Disclosure.Button>
+                {!isMinimized && (
+                  <Disclosure.Panel className="ml-8 space-y-1">
+                    {item.children.map((child) => (
+                      <a
+                        key={child.name}
+                        href={child.href}
+                        className="block px-3 py-1.5 text-sm text-gray-600 hover:bg-indigo-50 hover:text-indigo-700 transition rounded-lg"
                       >
-                        {newlist.sublist}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </>
-          )}
-        </li>
-      ))}
+                        {child.name}
+                      </a>
+                    ))}
+                  </Disclosure.Panel>
+                )}
+              </>
+            )}
+          </Disclosure>
+        ) : (
+          <a
+            key={item.name}
+            href={item.href}
+            className="flex items-center px-3 py-2 text-sm font-medium text-gray-700 hover:bg-indigo-100 hover:text-indigo-800 transition rounded-lg"
+          >
+            <item.icon className="h-5 w-5 text-indigo-400" />
+            {!isMinimized && <span className="ml-3">{item.name}</span>}
+          </a>
+        )
+      )}
+    </nav>
 
-      {/* Logout Button */}
-      <li>
-        <button
-          className="flex items-center w-full py-3 text-sm font-bold text-gray-700 hover:bg-gray-100 rounded-md"
-          onClick={() => router.push("/auth-login")}
-        >
-          Logout
-        </button>
-      </li>
-    </ul>
+    {/* Minimize/Maximize Button */}
+  
   </div>
-);
+</div>
+
+    </>
+  );
 }

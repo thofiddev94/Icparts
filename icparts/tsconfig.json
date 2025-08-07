@@ -33,8 +33,10 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts"
-  ],
+, "app/admin-dashboard/Category/CategoryList","types"  ],
   "exclude": [
     "node_modules"
-  ]
+  ],
+  "typeRoots": ["./types", "./node_modules/@types"]
+
 }

@@ -24,6 +24,13 @@ export interface ProductVariant {
   color?: string;
   featuredImage: StaticImageData | string;
 }
+export interface ProductCategory {
+  id: number;
+  categoryname: string;
+  image: StaticImageData | string;
+  link: "/product-detail/";
+
+}
 
 export interface Product {
   id: number;
@@ -42,6 +49,36 @@ export interface Product {
   rating?: string;
   numberOfReviews?: number;
 }
+export const PRODUCTS_CATEGORY: ProductCategory[] = [
+  {
+    id: 1,
+    categoryname: "Mastermind Toys",
+    image: productImgs[2],
+    link: "/product-detail/",
+ 
+  },
+  {
+    id: 2,
+    categoryname: "Sarees",
+    image: productImgs[1],
+    link: "/product-detail/",
+ 
+  },
+  {
+    id: 3,
+    categoryname: "Western",
+    image: productImgs[4],
+    link: "/product-detail/",
+ 
+  },
+  {
+    id: 4,
+    categoryname: "Western",
+    image: productImgs[15],
+    link: "/product-detail/",
+ 
+  },
+]
 
 const DEMO_VARIANTS: ProductVariant[] = [
   {
