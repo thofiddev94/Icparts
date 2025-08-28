@@ -46,9 +46,12 @@ export default function CustomerAdminLayout({ children }: { children: React.Reac
         setIsMinimized={setIsMinimized}
       />
 
-      {/* Main Content */}
-    <div className={`flex flex-col flex-1 transition-all duration-300 ${isMinimized ? "md:pl-20" : "md:pl-64"} pl-0`}>
-
+      {/* Main Content + Footer */}
+      <div
+        className={`flex flex-col flex-1 transition-all duration-300 ${
+          isMinimized ? "md:ml-20" : "md:ml-64"
+        } ml-0`}
+      >
         <Navbar />
         <main className="flex-1 overflow-auto px-4 sm:px-6 lg:px-8">
           {children}
@@ -56,6 +59,7 @@ export default function CustomerAdminLayout({ children }: { children: React.Reac
         <Footer />
         <Copyright />
       </div>
+      
     </div>
   );
 }

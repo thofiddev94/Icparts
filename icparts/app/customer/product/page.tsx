@@ -1,4 +1,4 @@
-import Categories from "../components/categories";
+import Categories from "@/app/components/categories";
 
 export default function Product() {
     return (

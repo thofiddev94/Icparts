@@ -13,8 +13,32 @@ import { Product, PRODUCTS } from "../data/data";
 import ButtonSecondary from "./Button/ButtonSecondary";
 import { Fragment, useEffect, useState } from "react";
 import Prices from "./Prices";
+import { BorderBeam } from "@/components/magicui/border-beam";
 
 export default function Header() {
+  const [showButton, setshowButton] = useState(false);
+    
+        useEffect(() => {
+            // new WOW.WOW().init();
+    
+            const handleScroll = () => {
+              if (window.scrollY > 200) {
+                setshowButton(true);
+              } else {
+                setshowButton(false);
+              }
+            };
+           
+        
+            window.addEventListener("scroll", handleScroll);
+            return () => window.removeEventListener("scroll", handleScroll);
+          }, []);
+          const scrollToTop = () => {
+            window.scrollTo({
+              top: 0,
+              behavior: "smooth",
+            });
+          };
   const renderProduct = (item: Product, index: number, close: () => void) => {
     const { name, price, image } = item;
 
@@ -187,6 +211,20 @@ export default function Header() {
           )}
         </Popover>
       </div>
+      {showButton && (
+        <button
+          className="fixed h-14 w-14 bottom-4 right-4 z-20 bg-blue-500 text-white p-3 rounded-full shadow-lg hover:bg-blue-600 transition-all animate-bounce"
+          onClick={scrollToTop}
+        >
+          ↑
+      <BorderBeam
+        size={40}
+        initialOffset={15}
+        className="from-indigo-400 via-purple-500 to-pink-500"
+      />
+        </button>
+      )}
     </header>
+    
   );
 }

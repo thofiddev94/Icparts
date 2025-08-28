@@ -42,10 +42,183 @@ interface SidemenuProps {
 
 const navigation = [
   {
-    name: "Dashboard",
+    name: "Sarees",
     href: "/admin-dashboard",
     icon: HomeIcon,
     current: true,
+       children: [
+      { name: "All Sarees", href: "/admin-dashboard/Purchases/PurchaseList" },
+      { name: "Silk Sarees", href: "/admin-dashboard/Purchases/PurchaseOrders" },
+      { name: "Banarasi Silk", href: "/admin-dashboard/Purchases/Returns" },
+      { name: "Cotton Sarees", href: "/admin-dashboard/Purchases/Returns" },
+      { name: "Georgette Sarees", href: "/admin-dashboard/Purchases/Returns" },
+      { name: "Chiffon Sarees", href: "/admin-dashboard/Purchases/Returns" },
+      { name: "Heavy Work Sarees", href: "/admin-dashboard/Purchases/Returns" },
+      { name: "Net Sarees", href: "/admin-dashboard/Purchases/Returns" },
+    ],
+  },
+    {
+    name: "Kurtis",
+    href: "/admin-dashboard",
+    icon: HomeIcon,
+    current: true,
+       children: [
+      { name: "All Kurtis", href: "/admin-dashboard/Purchases/PurchaseList" },
+      { name: "Anarkali Kurtis", href: "/admin-dashboard/Purchases/PurchaseOrders" },
+      { name: "Rayon Kurtis", href: "/admin-dashboard/Purchases/Returns" },
+      { name: "Cotton Kurtis", href: "/admin-dashboard/Purchases/Returns" },
+   
+    ],
+  },
+   {
+    name: "Kurta Sets",
+    href: "/admin-dashboard",
+    icon: HomeIcon,
+    current: true,
+       children: [
+      { name: "All Kurta Sets", href: "/admin-dashboard/Purchases/PurchaseList" },
+      { name: "Kurta Palazzo Sets", href: "/admin-dashboard/Purchases/PurchaseOrders" },
+      { name: "Rayon Kurta Sets", href: "/admin-dashboard/Purchases/Returns" },
+      { name: "Kurta Pant Sets", href: "/admin-dashboard/Purchases/Returns" },
+      { name: "Cotton Kurta Sets", href: "/admin-dashboard/Purchases/Returns" },
+      { name: "Sharara Sets", href: "/admin-dashboard/Purchases/Returns" },
+   
+    ],
+  },
+  {
+    name: "Dupatta Sets",
+    href: "/admin-dashboard",
+    icon: HomeIcon,
+    current: true,
+       children: [
+      { name: "All Dupatta Sets", href: "/admin-dashboard/Purchases/PurchaseList" },
+      { name: "Cotton Sets", href: "/admin-dashboard/Purchases/PurchaseOrders" },
+      { name: "Rayon Sets", href: "/admin-dashboard/Purchases/Returns" },
+      { name: "Printed Sets", href: "/admin-dashboard/Purchases/Returns" },
+ 
+   
+    ],
+  },
+   {
+    name: "Dress Material",
+    href: "/admin-dashboard",
+    icon: HomeIcon,
+    current: true,
+       children: [
+      { name: "All Dress Material", href: "/admin-dashboard/Purchases/PurchaseList" },
+      { name: "Cotton Suits", href: "/admin-dashboard/Purchases/PurchaseOrders" },
+      { name: "Embroidered Suits", href: "/admin-dashboard/Purchases/Returns" },
+      { name: "Crepe Suits", href: "/admin-dashboard/Purchases/Returns" },
+      { name: "Silk Suits", href: "/admin-dashboard/Purchases/Returns" },
+      { name: "Patiala Suits", href: "/admin-dashboard/Purchases/Returns" },
+ 
+   
+    ],
+  },
+  {
+    name: "Lehengas",
+    href: "/admin-dashboard",
+    icon: HomeIcon,
+    current: true,
+       children: [
+      { name: "All Lehengas", href: "/admin-dashboard/Purchases/PurchaseList" },
+      { name: "Bridal Lehenga", href: "/admin-dashboard/Purchases/PurchaseOrders" },
+      { name: "Lehenga Cholis", href: "/admin-dashboard/Purchases/Returns" },
+      { name: "Net Lehenga", href: "/admin-dashboard/Purchases/Returns" },
+
+ 
+   
+    ],
+  },
+    {
+    name: "Islamic Fashion",
+    href: "/admin-dashboard",
+    icon: HomeIcon,
+    current: true,
+       children: [
+      { name: "All Lehengas", href: "/admin-dashboard/Purchases/PurchaseList" },
+      { name: "Bridal Lehenga", href: "/admin-dashboard/Purchases/PurchaseOrders" },
+      { name: "Lehenga Cholis", href: "/admin-dashboard/Purchases/Returns" },
+      { name: "Net Lehenga", href: "/admin-dashboard/Purchases/Returns" },
+
+ 
+   
+    ],
+  },
+    {
+    name: "Blouses",
+    href: "/admin-dashboard",
+    icon: HomeIcon,
+    current: true,
+       children: [
+      { name: "All Lehengas", href: "/admin-dashboard/Purchases/PurchaseList" },
+      { name: "Bridal Lehenga", href: "/admin-dashboard/Purchases/PurchaseOrders" },
+      { name: "Lehenga Cholis", href: "/admin-dashboard/Purchases/Returns" },
+      { name: "Net Lehenga", href: "/admin-dashboard/Purchases/Returns" },
+
+ 
+   
+    ],
+  },
+    {
+    name: "Gowns",
+    href: "/admin-dashboard",
+    icon: HomeIcon,
+    current: true,
+       children: [
+      { name: "All Lehengas", href: "/admin-dashboard/Purchases/PurchaseList" },
+      { name: "Bridal Lehenga", href: "/admin-dashboard/Purchases/PurchaseOrders" },
+      { name: "Lehenga Cholis", href: "/admin-dashboard/Purchases/Returns" },
+      { name: "Net Lehenga", href: "/admin-dashboard/Purchases/Returns" },
+
+ 
+   
+    ],
+  },
+    {
+    name: "Lehengas",
+    href: "/admin-dashboard",
+    icon: HomeIcon,
+    current: true,
+       children: [
+      { name: "All Lehengas", href: "/admin-dashboard/Purchases/PurchaseList" },
+      { name: "Bridal Lehenga", href: "/admin-dashboard/Purchases/PurchaseOrders" },
+      { name: "Lehenga Cholis", href: "/admin-dashboard/Purchases/Returns" },
+      { name: "Net Lehenga", href: "/admin-dashboard/Purchases/Returns" },
+
+ 
+   
+    ],
+  },
+    {
+    name: "Lehengas",
+    href: "/admin-dashboard",
+    icon: HomeIcon,
+    current: true,
+       children: [
+      { name: "All Lehengas", href: "/admin-dashboard/Purchases/PurchaseList" },
+      { name: "Bridal Lehenga", href: "/admin-dashboard/Purchases/PurchaseOrders" },
+      { name: "Lehenga Cholis", href: "/admin-dashboard/Purchases/Returns" },
+      { name: "Net Lehenga", href: "/admin-dashboard/Purchases/Returns" },
+
+ 
+   
+    ],
+  },
+    {
+    name: "Lehengas",
+    href: "/admin-dashboard",
+    icon: HomeIcon,
+    current: true,
+       children: [
+      { name: "All Lehengas", href: "/admin-dashboard/Purchases/PurchaseList" },
+      { name: "Bridal Lehenga", href: "/admin-dashboard/Purchases/PurchaseOrders" },
+      { name: "Lehenga Cholis", href: "/admin-dashboard/Purchases/Returns" },
+      { name: "Net Lehenga", href: "/admin-dashboard/Purchases/Returns" },
+
+ 
+   
+    ],
   },
   {
     name: "Product",
